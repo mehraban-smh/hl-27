@@ -11,7 +11,7 @@ async function answer(request) {
   const copy = await cache.match(request, { ignoreSearch: true });
   if (isGame && copy) return copy;
   try {
-    const reply = await fetch(request);
+    const reply = await fetch(request, isGame ? {} : { cache: 'no-cache' });     // always the newest pages, not the phone's 10-minute copy
     if (reply.ok) {
       if (isGame) {                                    // remove the older version
         for (const old of await cache.keys()) if (/game-\w+\.bin$/.test(old.url)) await cache.delete(old);

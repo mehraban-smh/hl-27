@@ -91,7 +91,6 @@
     if (answer.state === 'yes') {
       member.key = answer.key;
       member.sent = true;
-      member.server = server;                          // the game sends the play time there
       save();
       return openGame();
     }
@@ -163,6 +162,8 @@
       save();
       return say('باز نشد', 'یه بار دیگه امتحان کن.', { retry: true });
     }
+    member.server = server;                            // the game sends the play time there
+    save();
     document.open();                                   // this page becomes the game
     document.write(page);
     document.close();
