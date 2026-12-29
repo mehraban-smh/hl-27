@@ -91,6 +91,7 @@
     if (answer.state === 'yes') {
       member.key = answer.key;
       member.sent = true;
+      member.server = server;                          // the game sends the play time there
       save();
       return openGame();
     }
