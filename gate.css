@@ -1,0 +1,61 @@
+@font-face { font-family: "Lalezar"; src: url("fonts/lalezar.ttf"); font-display: swap; }
+@font-face { font-family: "Vazirmatn"; src: url("fonts/vazirmatn.woff2"); font-weight: 100 900; font-display: swap; }
+
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: 24px 20px;
+  background: radial-gradient(circle at 50% 30%, #3a1466, #0d0620 75%) fixed #0d0620;
+  color: #fff;
+  font: 18px/1.8 "Vazirmatn", Tahoma, sans-serif;
+}
+main { width: 100%; max-width: 420px; text-align: center; }
+main img { border-radius: 20px; margin-bottom: 14px; }
+h1 { font: 400 30px/1.35 "Lalezar", "Vazirmatn", sans-serif; color: #ffd34d; margin-bottom: 14px; text-wrap: balance; }
+
+ol { list-style: none; padding: 0; margin-top: 18px; counter-reset: step; text-align: right; }
+li {
+  counter-increment: step; position: relative;
+  padding: 12px 58px 12px 14px; margin-bottom: 10px;
+  background: rgba(255, 255, 255, .09); border-radius: 16px;
+}
+li::before {
+  content: counter(step, persian); position: absolute; right: 13px; top: 12px;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ffd34d; color: #3b1500; font-weight: 800; line-height: 1;
+}
+li b { color: #ffd34d; unicode-bidi: isolate; }
+li svg { width: 24px; height: 24px; vertical-align: -5px; fill: none; stroke: #ffd34d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.note { padding: 14px; margin-top: 14px; border-radius: 16px; background: rgba(255, 255, 255, .09); }
+
+form { text-align: right; }
+form h1, form > p { text-align: center; }
+label { display: block; margin: 16px 4px 4px; font-weight: 700; }
+input {
+  width: 100%; height: 54px; padding: 0 16px;
+  font: inherit; color: #fff; background: rgba(255, 255, 255, .1);
+  border: 2px solid rgba(255, 255, 255, .25); border-radius: 14px;
+}
+input:focus { outline: none; border-color: #ffd34d; }
+input::placeholder { color: rgba(255, 255, 255, .45); }
+.error { min-height: 32px; margin-top: 8px; color: #ffb3c4; }
+
+.big {
+  display: block; width: 100%; min-height: 60px; margin-top: 14px; border: 0; cursor: pointer;
+  font: 400 26px "Lalezar", "Vazirmatn", sans-serif; color: #3b1500;
+  border-radius: 16px; background: linear-gradient(#ffe173, #ffad2e); box-shadow: 0 5px 0 #b35c0a;
+}
+.big:active { transform: translateY(3px); box-shadow: 0 2px 0 #b35c0a; }
+.big:disabled { opacity: .6; }
+.big:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+#spinner {
+  width: 54px; height: 54px; margin: 0 auto 20px; border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, .2); border-top-color: #ffd34d; animation: turn 1s linear infinite;
+}
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #spinner { animation-duration: 4s; } }

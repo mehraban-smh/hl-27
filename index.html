@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#160a33">
+  <meta name="robots" content="noindex">
+  <title>هردو لاین</title>
+  <meta property="og:title" content="هردو لاین">
+  <meta property="og:description" content="یه دعوت داری. لینک رو روی گوشیت باز کن.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="هردو لاین">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="gate.css">
+</head>
+<body>
+  <main>
+    <!-- 1. In the browser: only how to add it to the home screen -->
+    <section id="install" hidden>
+      <img src="icons/icon-192.png" alt="" width="84" height="84">
+      <h1>اول بیارش روی صفحه‌ی گوشیت</h1>
+      <p id="inApp" class="note" hidden>این صفحه داخل یه برنامه‌ی دیگه باز شده. لینک رو کپی کن و توی <b id="browserName"></b> بازش کن.</p>
+      <button id="copyBtn" class="big" hidden>کپی لینک</button>
+      <button id="installBtn" class="big" hidden>اضافه کن به گوشی</button>
+
+      <ol id="iphone" hidden>
+        <li>دکمه‌ی اشتراک‌گذاری <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> رو بزن. اگه نمی‌بینیش، اول <b dir="ltr">•••</b> رو بزن.</li>
+        <li>بیا پایین‌تر و <b dir="ltr">Add to Home Screen</b> رو بزن.</li>
+        <li>اگه <b dir="ltr">Open as Web App</b> رو دیدی، بذار روشن بمونه. بعد بالای صفحه <b dir="ltr">Add</b> رو بزن.</li>
+        <li>این صفحه رو ببند و از روی صفحه‌ی اصلی گوشی، <b>هردو لاین</b> رو باز کن.</li>
+      </ol>
+      <ol id="android" hidden>
+        <li>بالای صفحه دکمه‌ی <b>⋮</b> رو بزن.</li>
+        <li><b dir="ltr">Add to Home screen</b> رو بزن. اگه گوشیت فارسیه، «افزودن به صفحه اصلی» رو بزن.</li>
+        <li>بعد <b dir="ltr">Install</b> یا <b dir="ltr">Add</b> رو بزن.</li>
+        <li>این صفحه رو ببند و از روی صفحه‌ی اصلی گوشی، <b>هردو لاین</b> رو باز کن.</li>
+      </ol>
+      <p id="computer" class="note" hidden>این برای گوشیه. همین لینک رو روی گوشیت باز کن.</p>
+      <p id="installed" class="note" hidden>اضافه شد! حالا از روی صفحه‌ی اصلی، <b>هردو لاین</b> رو باز کن.</p>
+    </section>
+
+    <!-- 2. Opened from the home screen: ask to join -->
+    <form id="join" hidden novalidate>
+      <h1>اول خودت رو معرفی کن</h1>
+      <p>محمد باید قبولت کنه تا بتونی بیای تو.</p>
+      <label for="name">اسمت</label>
+      <input id="name" autocomplete="name" maxlength="40">
+      <label for="gmail">جیمیلت</label>
+      <input id="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" dir="ltr" placeholder="name@gmail.com">
+      <p id="joinError" class="error" role="alert"></p>
+      <button id="joinBtn" class="big">بفرست</button>
+    </form>
+
+    <!-- 3. Waiting, refused, loading, no internet: one message -->
+    <section id="message" hidden aria-live="polite">
+      <div id="spinner" aria-hidden="true"></div>
+      <h1 id="messageTitle"></h1>
+      <p id="messageText"></p>
+      <button id="retryBtn" class="big" hidden>دوباره امتحان کن</button>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="gate.js"></script>
+</body>
+</html>
