@@ -146,9 +146,14 @@
       const reply = await fetch(game);
       if (!reply.ok) throw new Error('no game file');
       locked = await reply.arrayBuffer();
-    } catch (e) {
-      opening = false;
-      return say('وصل نشد', 'اینترنتت رو چک کن و دوباره امتحان کن.', { retry: true });
+      member.game = game;
+    } catch (e) {                                      // the new version did not arrive: play the one on the phone
+      const old = member.game && 'caches' in window && await caches.match(member.game).catch(() => null);
+      if (!old) {
+        opening = false;
+        return say('وصل نشد', 'اینترنتت رو چک کن و دوباره امتحان کن.', { retry: true });
+      }
+      locked = await old.arrayBuffer();
     }
     let page;
     try {

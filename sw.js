@@ -13,10 +13,10 @@ async function answer(request) {
   try {
     const reply = await fetch(request, isGame ? {} : { cache: 'no-cache' });     // always the newest pages, not the phone's 10-minute copy
     if (reply.ok) {
-      if (isGame) {                                    // remove the older version
-        for (const old of await cache.keys()) if (/game-\w+\.bin$/.test(old.url)) await cache.delete(old);
-      }
       await cache.put(request, reply.clone());
+      if (isGame) {                                    // the new version is safe on the phone: remove the older one
+        for (const old of await cache.keys()) if (/game-\w+\.bin$/.test(old.url) && old.url !== request.url) await cache.delete(old);
+      }
     }
     return reply;
   } catch (e) {
