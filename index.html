@@ -11,6 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="هردو لاین">
+  <style>html { background: #0d0620; }</style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/peach-192.png">
   <link rel="apple-touch-icon" href="icons/peach-180.png">
@@ -55,14 +56,14 @@
     </form>
 
     <!-- 3. Waiting, refused, loading, no internet: one message -->
-    <section id="message" hidden aria-live="polite">
+    <section id="message" aria-live="polite">
       <div id="spinner" aria-hidden="true"></div>
-      <h1 id="messageTitle"></h1>
+      <h1 id="messageTitle">یه لحظه...</h1>
       <p id="messageText"></p>
       <button id="retryBtn" class="big" hidden>دوباره امتحان کن</button>
     </section>
   </main>
   <script src="config.js"></script>
-  <script src="gate.js"></script>
+  <script src="gate.js" onerror="document.getElementById('messageTitle').textContent = 'وصل نشد. ببند و دوباره باز کن.'"></script>
 </body>
 </html>
