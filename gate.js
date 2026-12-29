@@ -3,6 +3,10 @@
 //   From the home screen     → name and Gmail → wait for approval → unlock the game
 // The game itself is in an encrypted file. The key comes from the server, only after approval.
 (() => {
+  if (location.protocol === 'http:' && location.hostname !== 'localhost') {       // the lock only works on the secure address
+    location.replace(location.href.replace('http:', 'https:'));
+    return;
+  }
   const { server, game } = window.GATE;
   const SAVE = 'hardo-line-member';
   const ASK_EVERY = 20000;                             // while waiting, in milliseconds
