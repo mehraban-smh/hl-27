@@ -1,1 +1,1 @@
-window.GATE = {"server": "https://script.google.com/macros/s/AKfycbyqWTONhwbelcR4PIFZI2PXV_imdeNqtBDZ7fsbPXFj8Rj56SuPJ-PnqiWS7ITkBdI/exec", "game": "game-1d3c826f73.bin"};
+window.GATE = {"server": "https://script.google.com/macros/s/AKfycbyqWTONhwbelcR4PIFZI2PXV_imdeNqtBDZ7fsbPXFj8Rj56SuPJ-PnqiWS7ITkBdI/exec", "game": "game-38cbc74057.bin"};
